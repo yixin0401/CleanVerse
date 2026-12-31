@@ -1,0 +1,12 @@
+# Framework and dataset loaders
+PyYAML>=6,<7
+Pillow>=10,<12
+json-repair>=0.64.1,<1
+
+# Data processing libraries available to the execution and merge agents
+numpy==2.5.4
+pandas==3.0.6
+pyarrow>=10,<27
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2

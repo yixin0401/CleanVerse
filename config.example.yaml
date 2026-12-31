@@ -1,0 +1,32 @@
+# Copy this file to config.yaml. Replace the model settings and input paths.
+# Backbone LLM: OpenAI-compatible Chat Completions endpoint.
+base_url: "https://llm.example.org/v1"
+model: "YOUR_BACKBONE_MODEL"
+api_key: "YOUR_BACKBONE_API_KEY"
+timeout_seconds: 180
+max_retries: 3
+backoff_seconds: 2
+max_retry_wait_seconds: 60
+additional_args: {}
+
+# Decision model: JEV-compatible API endpoint (required).
+system_one:
+  base_url: "https://decision.example.org/v1"
+  model: "YOUR_DECISION_MODEL"
+  api_key: "YOUR_DECISION_API_KEY"
+  timeout_seconds: 180
+  max_workers: 8
+
+# Resolve these paths relative to this configuration file.
+system:
+  metadata: "data/metadata.csv"
+  manifest: "data/dataset.yaml"
+  encoding: "utf-8-sig"
+  request: |
+    Identify and correct data quality issues in the table.
+    Preserve the original columns and write the result to cleaned.csv.
+  turn_reminder_threshold: 5
+  max_merge_retries: 2
+
+workspace:
+  root: "runs"
